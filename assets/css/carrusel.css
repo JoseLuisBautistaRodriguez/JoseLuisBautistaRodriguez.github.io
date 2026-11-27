@@ -607,6 +607,76 @@ section.recent-posts.cursos .post-card .metafooter {
 }
 
 /* ===========================
+   FORMACIÓN – Carreras (section.recent-posts.carreras): mismo estilo que
+   Cursos. Diploma arriba (horizontal, se ve completo) y nombre debajo.
+   Sustituye las columnas de texto (column-count) de mediumish.css.
+   3 por fila en escritorio, 2 en tablet, 1 en móvil (para que se lea).
+   =========================== */
+section.recent-posts.carreras .card-columns_02.listfeaturedtag {
+  -webkit-column-count: initial;
+  -moz-column-count: initial;
+  column-count: initial;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+@media (max-width: 992px) {
+  section.recent-posts.carreras .card-columns_02.listfeaturedtag { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 576px) {
+  section.recent-posts.carreras .card-columns_02.listfeaturedtag { grid-template-columns: 1fr; gap: 14px; }
+}
+section.recent-posts.carreras .post {
+  display: flex;
+  flex-direction: column;
+  aspect-ratio: 1 / 1;
+  padding: 14px 14px 10px;
+  background: #fff;
+  border: 1px solid #e9e9e9;
+  border-radius: 14px;
+  box-shadow: 0 8px 22px rgba(0,0,0,.08);
+  overflow: hidden;
+  transition: transform .22s ease, box-shadow .22s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  section.recent-posts.carreras .post:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 32px rgba(0,0,0,.16);
+  }
+}
+section.recent-posts.carreras .post > a:first-child {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+section.recent-posts.carreras .post > a:first-child img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 10px;
+}
+section.recent-posts.carreras .post .card-block {
+  flex: 0 0 auto;
+  padding: 10px 4px 0;
+  text-align: center;
+}
+section.recent-posts.carreras .post .card-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.25;
+  min-height: 2.5em;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+@media (prefers-reduced-motion: reduce) {
+  section.recent-posts.carreras .post { transition: none; }
+}
+
+/* ===========================
    FORMACIÓN – Talleres (#carrusel-1): constancias en carrusel horizontal.
    Las imágenes son cuadradas (800x800); se muestran completas, del mismo
    tamaño y como tarjetas, con el estilo del carrusel de Cuentos.

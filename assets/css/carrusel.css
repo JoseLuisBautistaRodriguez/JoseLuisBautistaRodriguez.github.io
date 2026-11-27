@@ -498,6 +498,27 @@ section.recent-posts .listrelated .card {
   }
 }
 
+/* Listados de Publicaciones y Cuentos (publicaciones.html, cuentos.html):
+   mismo sombreado que las tarjetas de Cuentos del home. Sombra suave en
+   reposo; al pasar el cursor, sombra más marcada y ligera elevación.
+   Se excluye el rotador del home, que maneja su propio transform. */
+section.featured-posts:not(#featured-posts-rotator) .listfeaturedtag .card {
+  border: 1px solid #e9e9e9;
+  border-radius: 14px;
+  overflow: hidden;            /* la imagen respeta las esquinas redondeadas */
+  box-shadow: 0 8px 22px rgba(0,0,0,.08);
+  transition: box-shadow .22s ease, transform .22s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  section.featured-posts:not(#featured-posts-rotator) .listfeaturedtag .card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 32px rgba(0,0,0,.16);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  section.featured-posts:not(#featured-posts-rotator) .listfeaturedtag .card { transition: none; }
+}
+
 /* ===========================
    Tarjeta completa como enlace (assets/js/tarjetas-enlace.js)
    y descripción más legible al pasar el cursor
@@ -512,6 +533,77 @@ section.recent-posts .listrelated .card {
   .tarjeta-enlace:hover .card-text {
     color: #3C3C3D !important;   /* gana a los colores en línea y a mediumish */
   }
+}
+
+/* ===========================
+   FORMACIÓN – Cursos (section.recent-posts.cursos): tarjetas cuadradas con
+   la insignia del área arriba y el nombre debajo. Sustituye el diseño
+   horizontal del portafolio (imagen a un lado, texto al otro).
+   4 por fila en escritorio, 3 en tablet, 2 en móvil.
+   =========================== */
+section.recent-posts.cursos .carrusel {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+@media (max-width: 992px) {
+  section.recent-posts.cursos .carrusel { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 576px) {
+  section.recent-posts.cursos .carrusel { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+}
+section.recent-posts.cursos .post-card {
+  display: flex;
+  flex-direction: column;
+  aspect-ratio: 1 / 1;
+  padding: 14px 14px 10px;
+  border-radius: 14px;
+  box-shadow: 0 8px 22px rgba(0,0,0,.08);
+  overflow: hidden;
+}
+@media (hover: hover) and (pointer: fine) {
+  section.recent-posts.cursos .post-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 32px rgba(0,0,0,.16);
+  }
+}
+/* Imagen: ocupa el espacio libre y se ve completa */
+section.recent-posts.cursos .post-card > a:first-child {
+  flex: 1 1 auto;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+}
+section.recent-posts.cursos .post-card > a:first-child img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border-radius: 10px;
+}
+/* Nombre del área debajo de la imagen */
+section.recent-posts.cursos .post-card .card-block {
+  flex: 0 0 auto;
+  display: block;
+  padding: 10px 4px 0;
+  text-align: center;
+}
+section.recent-posts.cursos .post-card .card-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.25;
+  min-height: 2.5em;            /* 2 líneas: todas las tarjetas alinean */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+section.recent-posts.cursos .post-card .metafooter {
+  display: none;
+}
+@media (max-width: 576px) {
+  section.recent-posts.cursos .post-card { padding: 10px 10px 8px; }
+  section.recent-posts.cursos .post-card .card-title { font-size: .9rem; }
 }
 
 /* ===========================

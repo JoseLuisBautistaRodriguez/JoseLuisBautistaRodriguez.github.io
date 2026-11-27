@@ -7,7 +7,7 @@ License: https://www.wowthemes.net/freebies-license/
 body {
 	font-family: 'Roboto', sans-serif;
 	font-size:16px;
-	color:rgba(0,0,0,.8);
+	color:#242424;
 	line-height:1.8;
 }	
 body {
@@ -94,7 +94,7 @@ section {
 	line-height: 1.25;
 }
 .listfeaturedtag h2.card-title a,.listrecent h2.card-title a {
-	color:rgba(0,0,0,.8);
+	color:#242424;
 }
 .listfeaturedtag h2.card-title a:hover,.listrecent h2.card-title a:hover {
 	color:rgba(0,0,0,.6);
@@ -166,7 +166,7 @@ span.post-read-more a {
 	color:rgba(0,0,0,.44);
 }
 span.post-name a,span.post-read-more a:hover {
-	color:rgba(0,0,0,.8);
+	color:#242424;
 }
 .dot:after {
 	content:"·";
@@ -228,13 +228,13 @@ span.post-name a,span.post-read-more a:hover {
 	margin-top:50px;
 }
 .link-dark {
-	color:rgba(0,0,0,.8);
+	color:#242424;
 }
 .article-post {
 	font-family:Merriweather;
 	font-size:1.2rem;
 	line-height:1.8;
-	color:rgba(0,0,0,.8);
+	color:#242424;
 }
 blockquote {
 	border-left:4px solid #00ab6b;
@@ -484,7 +484,7 @@ ul.tags li a:hover {
 }
 
 .carousel-control:hover, .carousel-control:focus {
-    color: #000;
+    color: #242424;
 }
 
 .black-image-project-hover:hover img {

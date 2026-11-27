@@ -1,18 +1,46 @@
-#images
-assets/img/demopic/
-*page_base_old.html
+# ===========================================================
+# Plantillas base (de la plantilla original Mediumish y bases
+# para crear páginas nuevas). Se conservan en local, no se publican.
+# ===========================================================
+post.html
+expert.html
+base_page.html
 *page_base.html
-_site/
-.jekyll-cache/
-vendor/
+*page_base_old.html
 content/posts/base_02.html
-content/proyects/base_proyect.html}
+content/proyects/base_proyect.html
 content/studies/base_02.html
 
+# Imágenes de demostración de la plantilla
+assets/img/demopic/
 
-# Documents and files
-
-
-# Jekyll local
-Gemfile.lock
+# ===========================================================
+# Entorno local de Jekyll / Ruby (vista previa en localhost:4000)
+# ===========================================================
+_site/
+.jekyll-cache/
+.jekyll-metadata
+.sass-cache/
 .bundle/
+vendor/
+Gemfile.lock
+
+# Node (por si se usan herramientas de desarrollo)
+node_modules/
+npm-debug.log*
+
+# ===========================================================
+# Editores, herramientas y sistema operativo
+# ===========================================================
+.vscode/
+.idea/
+.claude/
+*.code-workspace
+*.log
+*.tmp
+*.swp
+.env
+.env.*
+.DS_Store
+Thumbs.db
+desktop.ini

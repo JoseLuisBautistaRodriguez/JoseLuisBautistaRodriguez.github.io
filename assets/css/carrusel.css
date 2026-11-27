@@ -74,6 +74,7 @@ section.featured-posts .carrusel {
 .post-card .card-text {
   display: -webkit-box;
   -webkit-line-clamp: 3;       /* 3 líneas */
+  line-clamp: 3;
   -webkit-box-orient: vertical;
   overflow: hidden;
 }
@@ -495,4 +496,117 @@ section.recent-posts .listrelated .card {
   section.recent-posts .listrelated .card:hover {
     box-shadow: 0 12px 28px rgba(0,0,0,.12);
   }
+}
+
+/* ===========================
+   Tarjeta completa como enlace (assets/js/tarjetas-enlace.js)
+   y descripción más legible al pasar el cursor
+   =========================== */
+.tarjeta-enlace {
+  cursor: pointer;
+}
+.tarjeta-enlace .card-text {
+  transition: color .22s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .tarjeta-enlace:hover .card-text {
+    color: #3C3C3D !important;   /* gana a los colores en línea y a mediumish */
+  }
+}
+
+/* ===========================
+   FORMACIÓN – Talleres (#carrusel-1): constancias en carrusel horizontal.
+   Las imágenes son cuadradas (800x800); se muestran completas, del mismo
+   tamaño y como tarjetas, con el estilo del carrusel de Cuentos.
+   3 visibles en escritorio, 2 en tablet, 1 y un poco en móvil.
+   =========================== */
+#carrusel-1 {
+  position: relative;
+}
+#carrusel-1 .carrusel {
+  display: flex;
+  gap: 18px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 4px;
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  padding: 8px 4px 18px;
+  scrollbar-width: none;
+}
+#carrusel-1 .carrusel::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+#carrusel-1 .carrusel img {
+  flex: 0 0 calc((100% - 36px) / 3);
+  min-width: 0;                /* sin esto la imagen no baja de sus 800px */
+  width: auto;
+  max-width: none;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: contain;
+  scroll-snap-align: start;
+  background: #fff;
+  border: 1px solid #e9e9e9;
+  border-radius: 14px;
+  box-shadow: 0 8px 22px rgba(0,0,0,.08);
+  transition: transform .22s ease, box-shadow .22s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  #carrusel-1 .carrusel img:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(0,0,0,.12);
+  }
+}
+@media (max-width: 992px) {
+  #carrusel-1 .carrusel img { flex-basis: calc((100% - 18px) / 2); }
+}
+@media (max-width: 576px) {
+  #carrusel-1 .carrusel img { flex-basis: 85%; }
+}
+
+/* Botones: los mismos del carrusel de Cuentos; en móvil se desliza con el dedo */
+#carrusel-1 .prev-btn,
+#carrusel-1 .next-btn {
+  display: none;
+  position: absolute;
+  top: 46%;
+  transform: translateY(-50%);
+  z-index: 5;
+  align-items: center;
+  justify-content: center;
+  width: 42px;
+  height: 42px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(0,0,0,.55);
+  color: #fff;
+  cursor: pointer;
+  opacity: .85;
+  transition: opacity .2s ease, transform .2s ease;
+}
+#carrusel-1 .prev-btn { left: 8px; }
+#carrusel-1 .next-btn { right: 8px; }
+@media (min-width: 768px) {
+  #carrusel-1 .carrusel {
+    padding-left: 56px;
+    padding-right: 56px;
+    scroll-padding-inline: 56px;
+  }
+  #carrusel-1 .prev-btn,
+  #carrusel-1 .next-btn {
+    display: inline-flex;
+  }
+  #carrusel-1 .prev-btn:hover,
+  #carrusel-1 .next-btn:hover {
+    opacity: 1;
+    transform: translateY(-50%) scale(1.05);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #carrusel-1 .carrusel { scroll-behavior: auto; }
+  #carrusel-1 .carrusel img { transition: none; }
 }

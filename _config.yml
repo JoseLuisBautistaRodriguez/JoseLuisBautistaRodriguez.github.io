@@ -43,6 +43,14 @@ exclude:
   - Gemfile.lock
   - node_modules
   - vendor
+  # Plantillas base (ignoradas en git): tampoco en la vista previa local
+  - post.html
+  - expert.html
+  - base_page.html
+  - page_base_old.html
+  - content/posts/base_02.html
+  - content/proyects/base_proyect.html
+  - content/studies/base_02.html
 
 # Archivos que no deben aparecer en sitemap.xml
 defaults:
@@ -53,34 +61,5 @@ defaults:
   # Fragmentos HTML que se cargan con fetch (no son páginas completas)
   - scope:
       path: "content/tags"
-    values:
-      sitemap: false
-  # Plantillas y páginas de prueba
-  - scope:
-      path: "post.html"
-    values:
-      sitemap: false
-  - scope:
-      path: "expert.html"
-    values:
-      sitemap: false
-  - scope:
-      path: "base_page.html"
-    values:
-      sitemap: false
-  - scope:
-      path: "page_base_old.html"
-    values:
-      sitemap: false
-  - scope:
-      path: "content/posts/base_02.html"
-    values:
-      sitemap: false
-  - scope:
-      path: "content/proyects/base_proyect.html"
-    values:
-      sitemap: false
-  - scope:
-      path: "content/studies/base_02.html"
     values:
       sitemap: false

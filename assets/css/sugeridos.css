@@ -1,0 +1,166 @@
+/* Carrusel de sugeridos al final de artículos, cuentos y proyectos.
+   Lo carga assets/js/sugeridos.js. Mismo lenguaje visual que el home:
+   tarjetas con sombra suave, encabezado .section-title en azul y botones
+   redondos del carrusel de Cuentos. */
+
+.sugeridos {
+  margin: 0 0 40px;
+}
+.sugeridos .section-title h2,
+.sugeridos .section-title h2 a,
+.sugeridos .section-title h2 span {
+  color: #5393fb;
+}
+
+.sugeridos-marco {
+  position: relative;
+}
+
+/* Pista con desplazamiento horizontal y "snap" por tarjeta */
+.sugeridos-pista {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 4px;   /* igual al padding: la primera tarjeta no se desplaza */
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  padding: 8px 4px 18px;
+  scrollbar-width: none;
+}
+.sugeridos-pista::-webkit-scrollbar {
+  width: 0;
+  height: 0;
+}
+.sugeridos-pista:focus-visible {
+  outline: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .18);
+}
+
+/* Tarjeta: 3 visibles en escritorio, 2 en tablet, 1 y un poco en móvil */
+.sugerido-card {
+  flex: 0 0 calc((100% - 32px) / 3);
+  scroll-snap-align: start;
+  display: flex;
+  flex-direction: column;
+  background: #fff;
+  border: 1px solid #e9e9e9;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 8px 22px rgba(0, 0, 0, .08);
+  transition: transform .22s ease, box-shadow .22s ease;
+}
+@media (hover: hover) and (pointer: fine) {
+  .sugerido-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(0, 0, 0, .12);
+  }
+}
+@media (max-width: 992px) {
+  .sugerido-card { flex-basis: calc((100% - 16px) / 2); }
+}
+@media (max-width: 576px) {
+  .sugerido-card { flex-basis: 85%; }
+}
+
+/* Imagen: misma proporción en todas las tarjetas */
+.sugerido-img {
+  display: block;
+  aspect-ratio: 16 / 10;
+  background: #f4f4f4;
+  overflow: hidden;
+}
+.sugerido-img img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+/* Cuentos y proyectos: imagen completa (ilustraciones con fondo y capturas) */
+.sugeridos--cuento .sugerido-img,
+.sugeridos--proyecto .sugerido-img {
+  background: #fff;
+}
+.sugeridos--cuento .sugerido-img img,
+.sugeridos--proyecto .sugerido-img img {
+  object-fit: contain;
+}
+
+/* Texto: fecha y lectura siempre al fondo */
+.sugerido-cuerpo {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  padding: 14px 16px 16px;
+}
+.sugerido-titulo {
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1.3;
+  margin: 0 0 8px;
+}
+.sugerido-titulo a {
+  color: #242424;
+}
+/* Cuentos y proyectos llevan el título en azul, como en el home */
+.sugeridos--cuento .sugerido-titulo a,
+.sugeridos--proyecto .sugerido-titulo a {
+  color: #5393fb;
+  font-weight: 500;
+}
+.sugerido-titulo a:hover {
+  text-decoration: none;
+  opacity: .85;
+}
+.sugerido-texto {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  font-size: .9rem;
+  line-height: 1.45;
+  color: rgba(0, 0, 0, .6);
+  margin: 0 0 12px;
+}
+.sugerido-meta {
+  margin: auto 0 0;
+  font-size: 12px;
+  color: rgba(0, 0, 0, .44);
+}
+
+/* Botones anterior / siguiente (solo cuando hay más tarjetas que espacio) */
+.sugeridos-btn {
+  position: absolute;
+  top: 42%;
+  transform: translateY(-50%);
+  z-index: 5;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 0;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, .55);
+  color: #fff;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  transition: opacity .2s ease, background-color .2s ease;
+}
+.sugeridos-btn:hover { background: rgba(0, 0, 0, .7); }
+.sugeridos-btn:disabled { opacity: .25; cursor: default; }
+.sugeridos-btn[hidden] { display: none; }
+.sugeridos-prev { left: -14px; }
+.sugeridos-next { right: -14px; }
+@media (max-width: 576px) {
+  .sugeridos-btn { display: none; }   /* en móvil se desliza con el dedo */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sugeridos-pista { scroll-behavior: auto; }
+  .sugerido-card { transition: none; }
+}

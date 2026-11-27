@@ -29,7 +29,10 @@
 
 #featured-posts-rotator .listfeaturedtag{
   position: relative;
-  height: 260px;
+  /* Sin altura fija: la controla solo max-height, que sí se anima.
+     (Con height: 260px el cambio a height: auto era instantáneo y la
+     sección de Cuentos saltaba de golpe.) */
+  height: auto;
   overflow: hidden;
 
   /* transición “contenedor” (en vez de height:auto) */
@@ -111,7 +114,12 @@
 #featured-posts-rotator .listfeaturedtag{
   overflow: hidden;
   max-height: 260px;
-  transition: max-height .35s ease, padding .35s ease;
+  /* .7s con curva suave en ambos extremos: la sección de abajo (Cuentos) se
+     desplaza sin brusquedad. featured-posts-rotator.js usa la misma duración. */
+  transition: max-height .7s cubic-bezier(.4, 0, .2, 1), padding .7s cubic-bezier(.4, 0, .2, 1);
+}
+@media (prefers-reduced-motion: reduce) {
+  #featured-posts-rotator .listfeaturedtag { transition: none; }
 }
 
 #featured-posts-rotator.is-expanded .listfeaturedtag{

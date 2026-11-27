@@ -1,66 +1,25 @@
+---
+# Metadatos de la página (Jekyll). Generan <title>, SEO, Open Graph, JSON-LD,
+# la sección en Google Analytics, las etiquetas y los relacionados.
+section: cuento
+title: "Camino a la Universidad"
+description: "Un relato conmovedor sobre el primer día universitario de Ana y las emociones encontradas de su padre, César, al enfrentar el crecimiento de su hija."
+image: https://i.postimg.cc/J0CZYRCH/Camino-a-la-Universidad.jpg
+date: 2024-01-10
+reading_time: 12
+keywords: "primer día de universidad, relación padre e hija, transición a la adultez, emociones paternas, crecimiento personal"
+tags: [emociones, familia, crecimiento-personal]
+---
 <!DOCTYPE html>
 <html lang="es">
-  
+
 <head>
-
-	<!-- Google tag (gtag.js) -->
-	<script async src="https://www.googletagmanager.com/gtag/js?id=G-VP7WXWRZFJ"></script>
-	<script>
-		window.dataLayer = window.dataLayer || [];
-		function gtag(){dataLayer.push(arguments);}
-		gtag('js', new Date());
-
-		gtag('config', 'G-VP7WXWRZFJ');
-	</script>
-	<link rel="icon" href="../../assets/img/baur.ico">
-	<title>Camino a la Universidad</title>
-  
-	<!-- Meta Data for SEO and Social Sharing -->
+	{% include analytics.html %}
 	<meta charset="utf-8">
 	<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-	<meta name="description" content="Un relato conmovedor sobre el primer día universitario de Ana y las emociones encontradas de su padre, César, al enfrentar el crecimiento de su hija.">
-	<meta name="author" content="José Luis Bautista Rodríguez">
-	<meta name="keywords" content="primer día de universidad, relación padre e hija, transición a la adultez, emociones paternas, crecimiento personal">
-	<meta name="robots" content="index, follow">
-  
-	<!-- Open Graph -->
-	<meta property="og:title" content="Camino a la Universidad" />
-	<meta property="og:description" content="Acompaña a Ana en su primer día de universidad y descubre, a través de los ojos de su padre César, las emociones y reflexiones que surgen al verla crecer." />
-	<meta property="og:image" content="https://i.postimg.cc/J0CZYRCH/Camino-a-la-Universidad.jpg" />
-	<meta property="og:url" content="https://joseluisbaur.com/content/stories/Camino_a_la_Universidad.html" />
-	<meta property="og:type" content="article" />
-	<meta property="og:site_name" content="joseluisbaur.com" />
-  
-	<!-- Datos estructurados con JSON-LD -->
-	<script type="application/ld+json">
-	{
-	  "@context": "https://schema.org",
-	  "@type": "Article",
-	  "mainEntityOfPage": {
-		"@type": "WebPage",
-		"@id": "https://joseluisbaur.com/content/stories/Camino_a_la_Universidad.html"
-	  },
-	  "headline": "Camino a la Universidad",
-	  "description": "Un relato que explora las emociones de un padre al acompañar a su hija en su primer día de universidad, enfrentando la alegría y el dolor del crecimiento.",
-	  "image": "https://i.postimg.cc/J0CZYRCH/Camino-a-la-Universidad.jpg",
-	  "author": {
-		"@type": "Person",
-		"name": "José Luis Bautista Rodríguez",
-		"url": "https://joseluisbaur.com/author.html"
-	  },
-	  "publisher": {
-		"@type": "Organization",
-		"name": "joseluisbaur.com",
-		"logo": {
-		  "@type": "ImageObject",
-		  "url": "https://joseluisbaur.com/assets/img/baur.ico"
-		}
-	  },
-	  "datePublished": "2024-01-10",
-	  "dateModified": "2024-01-10"
-	}
-	</script>
-  
+	<link rel="icon" href="../../assets/img/baur.ico">
+	{% include seo.html %}
+
 	<!-- Bootstrap core CSS -->
 	<link href="../../assets/css/bootstrap.min.css" rel="stylesheet">
 	<!-- Fonts -->
@@ -69,6 +28,7 @@
 	<!-- Custom styles for this template -->
 	<link href="../../assets/css/mediumish.css" rel="stylesheet">
 	<link rel="stylesheet" href="../../assets/css/copy-code.css">
+	<link rel="stylesheet" href="../../assets/css/etiquetas.css">
   </head>
   
 
@@ -87,7 +47,7 @@
 		<div class="row">
 
 			<div class="col-md-2 col-xs-12">
-				<div id="share-container" data-post-url="https://joseluisbaur.com//content/stories/Camino_a_la_Universidad.html"></div>
+				<div id="share-container" data-post-url="{{ page.url | absolute_url }}"></div>
 			</div>
 
 			<!-- Begin Post -->
@@ -139,15 +99,8 @@
 				</div>
 				<!-- End Post Content -->
 
-				<!-- Begin Tags -->
-				<!--div class="after-post-tags">
-					<ul class="tags">
-						<li><a href="#">Design</a></li>
-						<li><a href="#">Growth Mindset</a></li>
-						<li><a href="#">Productivity</a></li>
-						<li><a href="#">Personal Growth</a></li>
-					</ul>
-				</div-->
+				<!-- Begin Tags (se generan desde "tags" en el front matter) -->
+				{% include etiquetas-lista.html %}
 				<!-- End Tags -->
 
 				<!-- Begin Top Meta -->
@@ -180,7 +133,10 @@
 	================================================== -->
 	<div class="graybg">
 		<div class="container">
-			
+			<!-- Relacionados automáticos por etiquetas (cuentos, artículos y proyectos) -->
+			<div class="row listrecent listrelated">
+				{% include relacionados.html limite=3 %}
+			</div>
 
 			<!-- Begin Footer
 			================================================== -->
@@ -211,6 +167,7 @@
 	<script src="../../assets/js/footer_02.js"></script>
 	<script src="../../assets/js/share.js"></script>
 	<script src="../../assets/js/copy-code.js"></script>
+	<script src="../../assets/js/analytics-events.js"></script>
 
 	</body>
 </html>

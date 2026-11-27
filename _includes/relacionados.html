@@ -1,0 +1,27 @@
+{%- comment -%}
+  Contenidos relacionados por etiquetas, sin importar la sección.
+  Orden: más etiquetas en común primero; a igualdad, el más reciente.
+  Solo considera páginas que ya tienen front matter con "tags".
+  Uso: {% include relacionados.html limite=3 %}
+  Imprime solo las tarjetas (col-md-4); la página pone el contenedor .row.
+{%- endcomment -%}
+{%- assign rel_limite = include.limite | default: 3 -%}
+{%- assign rel_candidatos = "" | split: "" -%}
+{%- for p in site.pages -%}
+  {%- if p.tags and p.url != page.url -%}
+    {%- assign rel_comunes = 0 -%}
+    {%- for t in p.tags -%}
+      {%- if page.tags contains t -%}{%- assign rel_comunes = rel_comunes | plus: 1 -%}{%- endif -%}
+    {%- endfor -%}
+    {%- if rel_comunes > 0 -%}
+      {%- capture rel_clave -%}{{ rel_comunes | prepend: "00" | slice: -2, 2 }}|{{ p.date | date: "%Y%m%d" }}|{{ p.url }}{%- endcapture -%}
+      {%- assign rel_candidatos = rel_candidatos | push: rel_clave -%}
+    {%- endif -%}
+  {%- endif -%}
+{%- endfor -%}
+{%- assign rel_candidatos = rel_candidatos | sort | reverse -%}
+{%- for clave in rel_candidatos limit: rel_limite -%}
+  {%- assign rel_url = clave | split: "|" | last -%}
+  {%- assign rel_pagina = site.pages | where: "url", rel_url | first -%}
+  {% include tarjeta.html p=rel_pagina origen="relacionado" %}
+{%- endfor -%}

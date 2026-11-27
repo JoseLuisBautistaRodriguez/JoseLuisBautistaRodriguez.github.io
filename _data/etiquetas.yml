@@ -1,0 +1,67 @@
+# Catálogo único de etiquetas.
+# La clave es el "slug": va en minúsculas, sin acentos y con guiones.
+# En el front matter de cada página se usa así:  tags: [emociones, tecnologia]
+#
+# Para publicar la página de una etiqueta nueva, crea etiquetas/<slug>.html
+# copiando cualquiera de los archivos existentes y cambiando el slug.
+
+# --- Temas transversales (cuentos, artículos y proyectos) ---
+emociones:
+  nombre: Emociones
+  descripcion: Gestión emocional, salud mental y la forma en que sentimos y nos relacionamos.
+familia:
+  nombre: Familia
+  descripcion: Historias y reflexiones sobre los vínculos familiares.
+crecimiento-personal:
+  nombre: Crecimiento personal
+  descripcion: Aprendizajes, cambios de etapa y desarrollo personal.
+aprendizaje:
+  nombre: Aprendizaje
+  descripcion: Cómo aprendemos, nos actualizamos y construimos criterio.
+tecnologia:
+  nombre: Tecnología
+  descripcion: Reflexiones y proyectos sobre tecnología, software e ingeniería.
+inteligencia-artificial:
+  nombre: Inteligencia artificial
+  descripcion: Proyectos y reflexiones sobre IA y su aplicación en la academia y la industria.
+divulgacion:
+  nombre: Divulgación científica
+  descripcion: Eventos, talleres y contenido para acercar la ciencia a más personas.
+
+# --- Herramientas y técnicas (vienen del sistema anterior de content/tags) ---
+llm:
+  nombre: LLM
+  descripcion: Modelos de lenguaje de gran tamaño y sus aplicaciones.
+wordpress:
+  nombre: WordPress
+  descripcion: Sitios y proyectos construidos con WordPress.
+marketing:
+  nombre: Marketing
+  descripcion: Marca, contenido y estrategia digital.
+seo:
+  nombre: SEO
+  descripcion: Posicionamiento en buscadores y optimización de sitios web.
+django:
+  nombre: Django
+  descripcion: Proyectos web con Django y Python.
+mysql:
+  nombre: MySQL
+  descripcion: Bases de datos MySQL.
+twilio:
+  nombre: Twilio
+  descripcion: Mensajería y comunicación con la API de Twilio.
+github:
+  nombre: GitHub
+  descripcion: Control de versiones y colaboración con GitHub.
+php:
+  nombre: PHP
+  descripcion: Desarrollo web con PHP.
+javascript:
+  nombre: JavaScript
+  descripcion: Desarrollo web con JavaScript.
+css:
+  nombre: CSS
+  descripcion: Diseño y maquetación web con CSS.
+ftp:
+  nombre: FTP
+  descripcion: Despliegue y transferencia de archivos por FTP.

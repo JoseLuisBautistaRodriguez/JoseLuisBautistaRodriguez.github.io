@@ -1,0 +1,25 @@
+{%- comment -%}
+  Google Analytics 4.
+  - content_group: sección de la página (articulo, cuento, proyecto, etiqueta...).
+    GA4 la muestra en Informes > Interacción > Páginas, dimensión "Grupo de contenido".
+  - content_tags: etiquetas separadas por coma. Para verla en informes hay que
+    registrarla en GA4 como dimensión personalizada (ámbito: evento).
+  window.jlbPagina la usa assets/js/analytics-events.js para los eventos de clic.
+{%- endcomment -%}
+{%- if site.google_analytics -%}
+{%- assign ga_grupo = page.section | default: page.ga_group | default: "general" -%}
+{%- assign ga_tags = page.tags | join: "," -%}
+{%- if page.etiqueta -%}{%- assign ga_grupo = "etiqueta" -%}{%- assign ga_tags = page.etiqueta -%}{%- endif -%}
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id={{ site.google_analytics }}"></script>
+<script>
+  window.jlbPagina = { seccion: {{ ga_grupo | jsonify }}, etiquetas: {{ ga_tags | jsonify }} };
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', {{ site.google_analytics | jsonify }}, {
+    content_group: window.jlbPagina.seccion,
+    content_tags: window.jlbPagina.etiquetas
+  });
+</script>
+{%- endif -%}

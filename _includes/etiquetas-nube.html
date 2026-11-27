@@ -1,0 +1,21 @@
+{%- comment -%}
+  Todas las etiquetas que tienen al menos una publicación, con su conteo.
+  Solo enlaza a etiquetas que tienen página en /etiquetas/<slug>/.
+  Uso: {% include etiquetas-nube.html actual="slug-opcional" %}
+{%- endcomment -%}
+<section class="etiqueta-nube">
+	<div class="section-title">
+		<h2><span>{% if include.actual %}<a href="{{ '/etiquetas/' | relative_url }}">Otras etiquetas</a>{% else %}Todas las etiquetas{% endif %}</span></h2>
+	</div>
+	<ul class="tags">
+	{%- for e in site.data.etiquetas %}
+		{%- assign nube_slug = e[0] -%}
+		{%- assign nube_url = "/etiquetas/" | append: nube_slug | append: "/" -%}
+		{%- assign nube_pagina = site.pages | where: "url", nube_url | first -%}
+		{%- assign nube_total = site.pages | where_exp: "p", "p.tags contains nube_slug" | size -%}
+		{%- if nube_pagina and nube_total > 0 and nube_slug != include.actual %}
+		<li><a href="{{ nube_url | relative_url }}" rel="tag" data-ga-tag="{{ nube_slug }}">{{ e[1].nombre }} <span class="etiqueta-num">{{ nube_total }}</span></a></li>
+		{%- endif %}
+	{%- endfor %}
+	</ul>
+</section>

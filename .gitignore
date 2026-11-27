@@ -12,3 +12,7 @@ content/studies/base_02.html
 
 # Documents and files
 
+
+# Jekyll local
+Gemfile.lock
+.bundle/

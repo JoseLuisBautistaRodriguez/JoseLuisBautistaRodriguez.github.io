@@ -1,0 +1,86 @@
+# Configuración de Jekyll para GitHub Pages
+# GitHub Pages compila el sitio con Jekyll 3.10 en cada push a main.
+# Las páginas SIN bloque front matter (--- al inicio) se publican tal cual.
+# Las páginas CON front matter usan los includes de _includes/ (SEO, analítica, etiquetas).
+#
+# Importante: no crear layouts llamados "default", "page", "post" ni "home".
+# GitHub Pages los aplicaría automáticamente a todas las páginas con front matter.
+
+title: José Luis Bautista Rodríguez
+description: >-
+  Portafolio de José Luis Bautista Rodríguez: artículos, cuentos y proyectos
+  sobre ingeniería, tecnología, divulgación y escritura.
+url: "https://joseluisbaur.com"
+baseurl: ""
+lang: es-MX
+locale: es_MX
+timezone: America/Mexico_City
+
+# Se agrega al final de cada <title>. Ejemplo: " | Baur". Vacío = sin sufijo.
+title_suffix: ""
+
+# Imagen por defecto para redes sociales cuando una página no define "image".
+default_image: https://i.postimg.cc/vZQxXX8P/Jos-Luis-Bautista-Rodr-guez.jpg
+
+author:
+  name: José Luis Bautista Rodríguez
+  url: https://joseluisbaur.com/author.html
+  image: https://i.postimg.cc/vZQxXX8P/Jos-Luis-Bautista-Rodr-guez.jpg
+  same_as:
+    - https://www.instagram.com/joseluisbaur/
+
+# Google Analytics 4
+google_analytics: G-VP7WXWRZFJ
+
+plugins:
+  - jekyll-sitemap
+
+# No publicar. En Jekyll 3 esta lista reemplaza la de fábrica, por eso se repiten
+# Gemfile y vendor. README.md trae ejemplos de Liquid que no deben procesarse.
+exclude:
+  - README.md
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor
+
+# Archivos que no deben aparecer en sitemap.xml
+defaults:
+  - scope:
+      path: "assets"
+    values:
+      sitemap: false
+  # Fragmentos HTML que se cargan con fetch (no son páginas completas)
+  - scope:
+      path: "content/tags"
+    values:
+      sitemap: false
+  # Plantillas y páginas de prueba
+  - scope:
+      path: "post.html"
+    values:
+      sitemap: false
+  - scope:
+      path: "expert.html"
+    values:
+      sitemap: false
+  - scope:
+      path: "base_page.html"
+    values:
+      sitemap: false
+  - scope:
+      path: "page_base_old.html"
+    values:
+      sitemap: false
+  - scope:
+      path: "content/posts/base_02.html"
+    values:
+      sitemap: false
+  - scope:
+      path: "content/proyects/base_proyect.html"
+    values:
+      sitemap: false
+  - scope:
+      path: "content/studies/base_02.html"
+    values:
+      sitemap: false

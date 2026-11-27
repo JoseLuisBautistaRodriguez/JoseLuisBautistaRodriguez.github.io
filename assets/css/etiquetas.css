@@ -1,0 +1,79 @@
+/* Estilos para etiquetas, páginas de etiqueta y tarjetas relacionadas.
+   Complementa mediumish.css sin modificarlo. */
+
+ul.tags li {
+	margin: 0 6px 10px 0;
+}
+
+/* Etiqueta de sección dentro de cada tarjeta (Artículo, Cuento, Proyecto) */
+.card-seccion {
+	display: inline-block;
+	margin-bottom: 6px;
+	padding: 2px 8px;
+	border-radius: 3px;
+	font-size: 0.75rem;
+	font-weight: 700;
+	letter-spacing: 0.04em;
+	text-transform: uppercase;
+	color: #fff;
+	background: #6c757d;
+}
+.card-seccion-articulo { background: #1c7c54; }
+.card-seccion-cuento { background: #8e44ad; }
+.card-seccion-proyecto { background: #1f6fb2; }
+.card-seccion-formacion { background: #b9770e; }
+
+.listrelated .card {
+	margin-bottom: 30px;
+}
+
+/* Páginas /etiquetas/ */
+.etiqueta-pagina {
+	padding-top: 100px;
+	padding-bottom: 40px;
+}
+.etiqueta-migas {
+	font-size: 0.9rem;
+	color: rgba(0, 0, 0, .5);
+	margin-bottom: 10px;
+}
+.etiqueta-migas a {
+	color: rgba(0, 0, 0, .6);
+}
+/* Mismo estilo que el título "Inicio" del home (h1.sitetitle) */
+.etiqueta-titulo {
+	font-family: inherit;
+	font-size: 2.5rem;
+	font-weight: 500;
+	line-height: 1.1;
+	color: rgba(0, 0, 0, .8);
+	margin-bottom: 8px;
+}
+.etiqueta-descripcion {
+	font-size: 1.1rem;
+	color: rgba(0, 0, 0, .65);
+	margin-bottom: 4px;
+}
+.etiqueta-conteo {
+	font-size: 0.9rem;
+	color: rgba(0, 0, 0, .45);
+	margin-bottom: 30px;
+}
+/* Encabezados de sección: usan .section-title de mediumish.css, igual que
+   "Publicaciones", "Cuentos" y "Portafolio" en el home. El texto va en azul
+   aunque no sea enlace, para que se vea igual. */
+.etiqueta-pagina .section-title {
+	margin-top: 30px;
+}
+.etiqueta-pagina .section-title h2,
+.etiqueta-pagina .section-title h2 a {
+	color: #5393fb;
+}
+.etiqueta-nube {
+	margin-top: 30px;
+}
+.etiqueta-num {
+	margin-left: 4px;
+	font-size: 0.8rem;
+	color: rgba(0, 0, 0, .45);
+}

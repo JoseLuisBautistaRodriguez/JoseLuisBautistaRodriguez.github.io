@@ -1,0 +1,15 @@
+---
+layout: base
+---
+<div class="container etiqueta-pagina">
+	<div class="row">
+		<div class="col-md-12">
+			<nav class="etiqueta-migas" aria-label="Ruta">
+				<a href="{{ '/' | relative_url }}">Inicio</a> / <span>Etiquetas</span>
+			</nav>
+			<h1 class="etiqueta-titulo">{{ page.title }}</h1>
+			<p class="etiqueta-descripcion">{{ page.description }}</p>
+		</div>
+	</div>
+	{% include etiquetas-nube.html %}
+</div>

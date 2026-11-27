@@ -1,0 +1,27 @@
+# Secciones del sitio. La clave es el valor de "section" en el front matter.
+# schema: tipo de schema.org para los datos estructurados (JSON-LD).
+# listado: página que reúne todos los elementos de la sección.
+
+articulo:
+  nombre: Artículo
+  plural: Artículos
+  schema: BlogPosting
+  listado: /publicaciones.html
+
+cuento:
+  nombre: Cuento
+  plural: Cuentos
+  schema: ShortStory
+  listado: /cuentos.html
+
+proyecto:
+  nombre: Proyecto
+  plural: Proyectos
+  schema: CreativeWork
+  listado: /portafolio.html
+
+formacion:
+  nombre: Formación
+  plural: Formación
+  schema: CreativeWork
+  listado: /formacion.html

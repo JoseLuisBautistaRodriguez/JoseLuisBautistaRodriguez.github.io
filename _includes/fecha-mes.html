@@ -1,0 +1,6 @@
+{%- comment -%} Fecha en español como "julio 2025". Uso: {% include fecha-mes.html fecha=page.date %} {%- endcomment -%}
+{%- if include.fecha -%}
+{%- assign meses = "enero,febrero,marzo,abril,mayo,junio,julio,agosto,septiembre,octubre,noviembre,diciembre" | split: "," -%}
+{%- assign indice_mes = include.fecha | date: "%-m" | minus: 1 -%}
+{{ meses[indice_mes] }} {{ include.fecha | date: "%Y" }}
+{%- endif -%}

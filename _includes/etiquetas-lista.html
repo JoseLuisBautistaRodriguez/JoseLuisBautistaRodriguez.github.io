@@ -1,0 +1,13 @@
+{%- comment -%}
+  Lista de etiquetas de la página actual, enlazadas a /etiquetas/<slug>/.
+  Son enlaces reales (<a href>) para que Google pueda seguirlos.
+{%- endcomment -%}
+{%- if page.tags and page.tags.size > 0 -%}
+<div class="after-post-tags">
+	<ul class="tags">
+{%- for slug in page.tags %}
+		<li><a href="{{ '/etiquetas/' | append: slug | append: '/' | relative_url }}" rel="tag" data-ga-tag="{{ slug }}">{{ site.data.etiquetas[slug].nombre | default: slug }}</a></li>
+{%- endfor %}
+	</ul>
+</div>
+{%- endif -%}

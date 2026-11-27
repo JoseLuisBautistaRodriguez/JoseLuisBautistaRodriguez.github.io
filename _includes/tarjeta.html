@@ -1,0 +1,30 @@
+{%- comment -%}
+  Tarjeta de un contenido (artículo, cuento o proyecto) con el estilo de mediumish.
+  Uso: {% include tarjeta.html p=pagina origen="relacionado" %}
+  "origen" se envía a Google Analytics para saber desde dónde se hizo clic.
+{%- endcomment -%}
+{%- assign tj = include.p -%}
+{%- assign t_seccion = site.data.secciones[tj.section] -%}
+{%- assign t_url = tj.url | relative_url -%}
+<div class="col-md-4">
+	<div class="card">
+		<a href="{{ t_url }}" data-ga-select="{{ include.origen }}">
+			<img class="img-fluid img-thumb" src="{{ tj.image | default: site.default_image }}" alt="{{ tj.title | escape }}" loading="lazy">
+		</a>
+		<div class="card-block">
+{%- if t_seccion %}
+			<span class="card-seccion card-seccion-{{ tj.section }}">{{ t_seccion.nombre }}</span>
+{%- endif %}
+			<h2 class="card-title"><a href="{{ t_url }}" data-ga-select="{{ include.origen }}">{{ tj.title }}</a></h2>
+			<h4 class="card-text">{{ tj.description | strip_html | truncatewords: 22 }}</h4>
+			<div class="metafooter">
+				<div class="wrapfooter">
+					<span class="meta-footer-thumb">
+						<span class="post-date">{% include fecha-mes.html fecha=tj.date %}</span>
+{%- if tj.reading_time %}<span class="dot"></span><span class="post-read">{{ tj.reading_time }} min lectura</span>{% endif %}
+					</span>
+				</div>
+			</div>
+		</div>
+	</div>
+</div>

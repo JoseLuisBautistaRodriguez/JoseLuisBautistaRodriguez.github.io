@@ -1,0 +1,48 @@
+---
+layout: base
+---
+{%- comment -%}
+  Página de una etiqueta: reúne cuentos, artículos y proyectos que la usan,
+  agrupados por sección. El slug viene de "etiqueta" en el front matter.
+{%- endcomment -%}
+{%- assign et_slug = page.etiqueta -%}
+{%- assign et = site.data.etiquetas[et_slug] -%}
+{%- assign et_items = site.pages | where_exp: "p", "p.tags contains et_slug" | sort: "date" | reverse -%}
+<div class="container etiqueta-pagina">
+	<div class="row">
+		<div class="col-md-12">
+			<nav class="etiqueta-migas" aria-label="Ruta">
+				<a href="{{ '/' | relative_url }}">Inicio</a> /
+				<a href="{{ '/etiquetas/' | relative_url }}">Etiquetas</a> /
+				<span>{{ et.nombre | default: et_slug }}</span>
+			</nav>
+			<h1 class="etiqueta-titulo">{{ et.nombre | default: et_slug }}</h1>
+			{%- if et.descripcion %}<p class="etiqueta-descripcion">{{ et.descripcion }}</p>{% endif %}
+			<p class="etiqueta-conteo">{{ et_items.size }} {% if et_items.size == 1 %}publicación{% else %}publicaciones{% endif %}</p>
+		</div>
+	</div>
+
+	{%- for s in site.data.secciones %}
+	{%- assign sec_slug = s[0] -%}
+	{%- assign sec = s[1] -%}
+	{%- assign sec_items = et_items | where: "section", sec_slug -%}
+	{%- if sec_items.size > 0 %}
+	<section class="etiqueta-seccion">
+		<div class="section-title">
+			<h2><span><a href="{{ sec.listado | relative_url }}">{{ sec.plural }}</a></span></h2>
+		</div>
+		<div class="row listrecent listrelated">
+			{%- for p in sec_items %}
+			{% include tarjeta.html p=p origen="etiqueta" %}
+			{%- endfor %}
+		</div>
+	</section>
+	{%- endif %}
+	{%- endfor %}
+
+	{%- if et_items.size == 0 %}
+	<p>Todavía no hay publicaciones con esta etiqueta.</p>
+	{%- endif %}
+
+	{% include etiquetas-nube.html actual=et_slug %}
+</div>

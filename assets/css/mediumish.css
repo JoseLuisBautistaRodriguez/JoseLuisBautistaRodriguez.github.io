@@ -549,3 +549,13 @@ ul.tags li a:hover {
     z-index: 1;
     position: relative;
   }
+/* Al seleccionar botones y enlaces (menú, etiquetas, etc.): sombreado rápido
+   en lugar de contorno. Reemplaza el anillo negro del navegador que activa
+   Bootstrap (button:focus). Mismo estilo de sombra que las tarjetas de Cuentos. */
+button:focus,
+button:focus-visible,
+a:focus-visible {
+    outline: none;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, .18);
+    transition: box-shadow .15s ease;
+}

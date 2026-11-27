@@ -66,7 +66,12 @@
 		  "datePublished": "2023-11-1",
 		  "dateModified": "2023-11-1"
 		}
-		</script>
+	</script>
+	
+	<script src="assets/js/featured-posts-rotator.js"></script>
+	<script src="assets/js/cuentos-carousel.js"></script>
+
+
     
     <!-- Bootstrap core CSS -->
     <link href="assets/css/bootstrap.min.css" rel="stylesheet">
@@ -113,7 +118,7 @@
 
 		<!-- Begin Featured
 		================================================== -->
-		<section class="featured-posts">
+		<section class="featured-posts" id="featured-posts-rotator"> 
 
 			<div class="section-title">
 				<h2><span><a href="publicaciones.html">Publicaciones</a></span></h2>
@@ -300,7 +305,7 @@
 
 		<!-- Begin Featured
 		================================================== -->
-		<section class="featured-posts">
+		<section class="featured-posts" id="cuentos-carousel">
 			
 			<div class="section-title">
 				<h2><span><a href="cuentos.html">Cuentos</a></span></h2>
@@ -344,6 +349,7 @@
 							</div>
 						</div>
 					</div>
+
 
 					<div class="post-card post" style="max-width: 300px; word-wrap: break-word;">
 
@@ -419,10 +425,11 @@
 								</div>
 							</div>
 						</div>
-					</div>
-					
+					</div>			
 
 				</div>
+
+				
 				
 				<button class="next-btn">⟩</button>
 			</div>
@@ -638,12 +645,12 @@
 										<!-- Begin Tags -->
 										<div class="after-post-tags">
 											<ul class="tags">
-												<li><a href="#">Svelte</a></li>
+												<li><button onclick="redirigir('Svelte')">Svelte</button></li>
 												<!--li><a href="#">css</a></li-->
-												<li><a href="#">TS</a></li>
-												<li><a href="#">MySQL</a></li>
-												<li><a href="#">Matlab</a></li>
-												<li><a href="#">C#</a></li>
+												<li><button onclick="redirigir('TS')">TS</button></li>
+												<li><button onclick="redirigir('MySQL')">MySQL</button></li>
+												<li><button onclick="redirigir('Matlab')">Matlab</button></li>
+												<li><button onclick="redirigir('C#')">C#</button></li>
 												<!--li><a href="#">GitHub</a></li-->
 											</ul>
 										</div>
@@ -746,7 +753,7 @@
 	<script src="assets/js/nav-var.js"></script>
 	<script>
         function redirigir(tema) {
-            window.location.href = `content/tags/index.html?tema=${tema}`;
+            window.location.href = "content/tags/index.html?tema=" + encodeURIComponent(tema);
         }
     </script>
 

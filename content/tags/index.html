@@ -12,62 +12,23 @@
 		gtag('config', 'G-VP7WXWRZFJ');
 	</script>
     <link rel="icon" href="../../assets/img/baur.ico">
-    <title>Tags</title>
+    <title>Proyectos por tecnología</title>
 
     <!-- Meta Data for SEO and Social Sharing -->
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <meta name="description" content="Descripción de ejemplo">
+    <meta name="description" content="Proyectos de José Luis Bautista Rodríguez filtrados por tecnología: WordPress, Django, LLM, SEO, MySQL, JavaScript y más.">
     <meta name="author" content="José Luis Bautista Rodríguez">
-    <meta name="keywords" content="WSL, Visual Studio Code, entornos virtuales, Django, Python, venv">
-    <meta name="robots" content="index, follow">
+    <!-- Vista antigua basada en JavaScript (?tema=). La versión indexable está en /etiquetas/ -->
+    <meta name="robots" content="noindex, follow">
 
     <!-- Open Graph -->
-    <meta property="og:title" content="Titulo" />
-    <meta property="og:description" content="Descripción del proyecto." />
-    <meta property="og:image" content="../../assets/img/baur.ico" />
+    <meta property="og:title" content="Proyectos por tecnología" />
+    <meta property="og:description" content="Proyectos de José Luis Bautista Rodríguez filtrados por tecnología." />
+    <meta property="og:image" content="https://i.postimg.cc/vZQxXX8P/Jos-Luis-Bautista-Rodr-guez.jpg" />
     <meta property="og:url" content="https://joseluisbaur.com/content/tags/index.html" />
-    <meta property="og:type" content="article" />
-    <meta property="og:site_name" content="jlbar.lat" />
-
-	<!-- Datos estructurados con JSON-LD -->
-	<script type="application/ld+json">
-		{
-		  "@context": "https://schema.org",
-		  "@type": "Article",
-		  "mainEntityOfPage": {
-			"@type": "WebPage",
-			"@id": "https://joseluisbaur.com/content/tags/index.html"
-		  },
-		  "headline": "Quien reprime sus emociones, se ahoga",
-		  "description": "Descubre por qué reprimir las emociones puede ser perjudicial y cómo atender tu salud emocional para vivir mejor.",
-		  "image": "https://joseluisbaur.com/assets/img/baur.ico",
-		  "author": {
-			"@type": "Person",
-			"name": "José Luis Bautista Rodríguez",
-			"url": "https://joseluisbaur.com/author.html"
-		  },
-		  "publisher": {
-			"@type": "Organization",
-			"name": "joseluisbaur.com",
-			"logo": {
-			  "@type": "ImageObject",
-			  "url": "https://joseluisbaur.com/assets/img/baur.ico"
-			}
-		  },
-		  "datePublished": "2023-05-20",
-		  "dateModified": "2023-05-20"
-		}
-		</script>
-
-		<style>
-			.tema {
-				display: none; /* Oculta todos los temas por defecto */
-			}
-			.visible {
-				display: block; /* Muestra solo el tema seleccionado */
-			}
-		</style>
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="joseluisbaur.com" />
 
     <!-- Bootstrap core CSS -->
     <link href="../../assets/css/bootstrap.min.css" rel="stylesheet">
@@ -77,6 +38,41 @@
     <!-- Custom styles for this template -->
     <link href="../../assets/css/mediumish.css" rel="stylesheet">
     <link rel="stylesheet" href="../../assets/css/copy-code.css">
+    <!-- Tarjetas y botones de etiquetas con el mismo diseño del Portafolio del home -->
+    <link rel="stylesheet" href="../../assets/css/carrusel.css">
+
+		<style>
+			/* Solo se muestra la herramienta seleccionada */
+			.tema { display: none; }
+			.tema.visible { display: block; }
+
+			.tags-pagina .tags-titulo { margin-bottom: 6px; }
+			.tags-pagina .tags-ayuda { color: rgba(0,0,0,.55); margin-bottom: 18px; }
+			.tags-pagina .after-post-tags ul.tags { margin-bottom: 26px; }
+			/* Encabezado de la herramienta: mismo estilo que "Publicaciones",
+			   "Cuentos" y "Portafolio" en el home (.section-title de mediumish.css) */
+			.tags-pagina .section-title h2 { color: #5393fb; }
+			.tags-pagina .tema-aviso { color: rgba(0,0,0,.6); }
+
+			/* Los fragmentos traen su propio .container y .row: se neutralizan para
+			   que las tarjetas usen el ancho de la columna, una debajo de otra */
+			.tags-pagina .tema .container { padding: 0; width: auto; max-width: none; }
+			.tags-pagina .tema .row {
+				display: grid;
+				grid-template-columns: 1fr;
+				gap: 14px;
+				margin: 0;
+			}
+			/* Aparición suave al cambiar de herramienta */
+			.tags-pagina .tema.visible { animation: temaEntrada .35s ease; }
+			@keyframes temaEntrada {
+				from { opacity: 0; transform: translateY(6px); }
+				to { opacity: 1; transform: none; }
+			}
+			@media (prefers-reduced-motion: reduce) {
+				.tags-pagina .tema.visible { animation: none; }
+			}
+		</style>
   </head>
   <body>
 
@@ -116,7 +112,10 @@
 
 				</div>
 
-				<h1 id="titulo">🚧🚧 En desarrollo 🚧🚧</h1>
+				<section class="recent-posts tags-pagina">
+
+				<h1 id="titulo" class="tags-titulo">Proyectos por herramienta</h1>
+				<p class="tags-ayuda">Selecciona una herramienta para ver los proyectos en los que se utiliza.</p>
 
 				<div class="after-post-tags">
 					<ul class="tags">
@@ -158,6 +157,10 @@
 						</li>
 
 						<li>
+							<button onclick="redirigir('php')">PHP</button>
+						</li>
+
+						<li>
 							<button onclick="redirigir('css')">css</button>
 						</li>
 
@@ -184,7 +187,12 @@
 					</ul>
 				</div>
 
-				<h1 id="titulo">Tópico</h1>
+				<div id="tema-titulo-bloque" class="section-title" hidden>
+					<h2><span id="tema-titulo"></span></h2>
+				</div>
+				<p id="tema-aviso" class="tema-aviso" hidden>
+					Aún no hay proyectos con esta herramienta. Explora <a href="/etiquetas/">todas las etiquetas</a>.
+				</p>
 
 				<div id="WordPress" class="tema">
 					<div id="WordPress-container"></div>
@@ -207,7 +215,7 @@
 				</div>
 
 				<div id="Twilio" class="tema">
-					<div id="Twilio-container">
+					<div id="Twilio-container"></div>
 				</div>
 
 				<div id="SEO" class="tema">
@@ -219,22 +227,22 @@
 				</div>
 
 				<div id="MySQL" class="tema">
-					<div id="MySQL-container">
+					<div id="MySQL-container"></div>
 				</div>
 
 				<div id="css" class="tema">
-					<div id="css-container">
+					<div id="css-container"></div>
 				</div>
 
 				<div id="JavaScript" class="tema">
-					<div id="JavaScript-container">
+					<div id="JavaScript-container"></div>
 				</div>
 
 				<div id="ftp" class="tema">
-					<div id="ftp-container">
+					<div id="ftp-container"></div>
 				</div>
 
-				
+				</section>
 
 				<br>
 				
@@ -272,25 +280,88 @@
 	<script src="../../assets/js/copy-code.js"></script>
 	<script src="../../assets/js/tags.js"></script>
 	<script>
-        // Obtener el parámetro 'tema' de la URL
-        const params = new URLSearchParams(window.location.search);
-        const temaSeleccionado = params.get('tema');
-
-        if (temaSeleccionado) {
-            // Cambia el título de la página
-            document.getElementById('titulo').textContent = temaSeleccionado.toUpperCase();
-
-            // Muestra solo el div correspondiente
-            const elemento = document.getElementById(temaSeleccionado);
-            if (elemento) {
-                elemento.classList.add('visible');
-            }
-        }
-    </script>
-	<script>
-		function redirigir(tema) {
-			window.location.href = `../../content/tags/index.html?tema=${tema}`;
+		// Muestra los proyectos de la herramienta elegida sin recargar la página.
+		// La URL conserva ?tema=... para poder compartirla o volver con el navegador.
+		// Herramienta de un botón (onclick="redirigir('X')") o de un enlace vacío
+		// (<a href="#">php</a>, como trae el fragmento de php.html)
+		function temaDeBoton(boton) {
+			const m = (boton.getAttribute('onclick') || '').match(/redirigir\('([^']+)'\)/);
+			if (m) return m[1];
+			if (boton.matches('a[href="#"]')) {
+				const texto = boton.textContent.trim().toLowerCase();
+				const tema = [...document.querySelectorAll('.tema')].find(function (t) { return t.id.toLowerCase() === texto; });
+				return tema ? tema.id : boton.textContent.trim();
+			}
+			return null;
 		}
+
+		document.addEventListener('click', function (e) {
+			const enlace = e.target.closest('.tags-pagina ul.tags a[href="#"]');
+			if (!enlace) return;
+			e.preventDefault();
+			redirigir(temaDeBoton(enlace));
+		});
+
+		let temaActual = null;
+
+		// Marca como seleccionada la herramienta actual (también en las tarjetas)
+		function marcarActivos() {
+			document.querySelectorAll('.tags-pagina ul.tags button, .tags-pagina ul.tags a[href="#"]').forEach(function (b) {
+				const activo = !!temaActual && temaDeBoton(b) === temaActual;
+				b.classList.toggle('is-active', activo);
+				b.setAttribute('aria-pressed', activo ? 'true' : 'false');
+			});
+		}
+
+		// tags.js avisa cuando termina de cargar las tarjetas de un fragmento
+		document.addEventListener('fragmento-tags-cargado', marcarActivos);
+
+		function mostrarTema(tema, actualizarUrl) {
+			const titulo = document.getElementById('tema-titulo');
+			const bloqueTitulo = document.getElementById('tema-titulo-bloque');
+			const aviso = document.getElementById('tema-aviso');
+
+			document.querySelectorAll('.tema').forEach(function (t) { t.classList.remove('visible'); });
+			temaActual = tema;
+			marcarActivos();
+
+			if (!tema) {
+				bloqueTitulo.hidden = true;
+				aviso.hidden = true;
+				return;
+			}
+
+			const boton = document.querySelector('.after-post-tags button.is-active');
+			titulo.textContent = boton ? boton.textContent.trim() : tema;
+			bloqueTitulo.hidden = false;
+
+			const elemento = document.getElementById(tema);
+			if (elemento && elemento.classList.contains('tema')) {
+				elemento.classList.add('visible');
+				aviso.hidden = true;
+			} else {
+				// Herramientas sin proyectos todavía (Svelte, TS, C#, Matlab...)
+				aviso.hidden = false;
+			}
+
+			if (actualizarUrl) {
+				history.pushState({ tema: tema }, '', '?tema=' + encodeURIComponent(tema));
+			}
+		}
+
+		// Lo usan los botones de esta página y de las tarjetas cargadas
+		function redirigir(tema) {
+			mostrarTema(tema, true);
+			document.getElementById('tema-titulo-bloque').scrollIntoView({ behavior: 'smooth', block: 'start' });
+		}
+
+		// Botones atrás/adelante del navegador
+		window.addEventListener('popstate', function () {
+			mostrarTema(new URLSearchParams(location.search).get('tema'), false);
+		});
+
+		// Al abrir la página desde el home (index.html?tema=...)
+		mostrarTema(new URLSearchParams(location.search).get('tema'), false);
 	</script>
 
 	</body>

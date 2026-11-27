@@ -23,3 +23,156 @@
     background: #555;
   }
   
+  /* ===========================
+   Featured Posts Rotator - Transiciones de expansión
+   =========================== */
+
+#featured-posts-rotator .listfeaturedtag{
+  position: relative;
+  height: 260px;
+  overflow: hidden;
+
+  /* transición “contenedor” (en vez de height:auto) */
+  max-height: 260px;
+  transition: max-height .9s ease, box-shadow .9s ease, padding .9s ease;
+}
+
+/* En modo expandido: usamos max-height (animable) */
+#featured-posts-rotator.is-expanded .listfeaturedtag{
+  height: auto;              /* puede quedarse, pero lo que anima es max-height */
+  max-height: 650px;         /* ajusta a gusto */
+  overflow-y: auto;
+  padding-right: 6px;
+}
+
+/* Transición de cards al entrar/salir del modo expandido */
+#featured-posts-rotator .listfeaturedtag .card{
+  transition: opacity .35s ease, transform .35s ease;
+}
+
+/* En expandido: todas visibles pero “suaves” */
+#featured-posts-rotator.is-expanded .listfeaturedtag .card{
+  position: relative;
+  opacity: .55;
+  transform: scale(.985);
+  pointer-events: auto;
+}
+
+/* Card activa (la última que quedó en rotación) */
+#featured-posts-rotator.is-expanded .listfeaturedtag .card.is-active{
+  opacity: .85;
+  transform: scale(.995);
+}
+
+/* Hover: “expande” la card con transición */
+#featured-posts-rotator.is-expanded .listfeaturedtag .card:hover{
+  opacity: 1;
+  transform: scale(1.03);
+  z-index: 2;
+}
+
+/* BONUS: cuando NO está expandido y hay hover,
+   puedes hacer una micro-expansión del contenedor (opcional) */
+#featured-posts-rotator:not(.is-expanded) .listfeaturedtag:hover{
+  max-height: 290px; /* leve “respirar” */
+}
+
+/* Oculta scrollbar pero mantiene scroll */
+#featured-posts-rotator.is-expanded .listfeaturedtag{
+  scrollbar-width: none;        /* Firefox */
+  -ms-overflow-style: none;     /* IE/Edge viejo */
+}
+
+#featured-posts-rotator.is-expanded .listfeaturedtag::-webkit-scrollbar{
+  width: 0;                     /* Chrome/Safari */
+  height: 0;
+}
+
+#featured-posts-rotator.is-expanded .listfeaturedtag{
+  padding: 10px 12px;      /* aire para que no se recorte el scale */
+  padding-right: 12px;     /* ya no necesitamos compensar scrollbar */
+  box-sizing: border-box;
+}
+
+/* Estado base SIEMPRE animable */
+#featured-posts-rotator .listfeaturedtag .card{
+  transition:
+    transform 0.5s ease,
+    opacity 0.5s ease;
+  transform: scale(1);     /* estado cerrado explícito */
+  opacity: 1;
+}
+
+#featured-posts-rotator.is-expanded .listfeaturedtag .card{
+  opacity: .55;
+  transform: scale(.985);
+}
+
+#featured-posts-rotator .listfeaturedtag{
+  overflow: hidden;
+  max-height: 260px;
+  transition: max-height .35s ease, padding .35s ease;
+}
+
+#featured-posts-rotator.is-expanded .listfeaturedtag{
+  overflow-y: auto;     /* o scroll */
+  max-height: 650px;
+  padding: 10px 12px;
+}
+
+/* Solo en expandido: scroll con snap por card */
+#featured-posts-rotator.is-expanded .listfeaturedtag{
+  scroll-snap-type: y proximity;
+}
+
+#featured-posts-rotator.is-expanded .listfeaturedtag .card{
+  scroll-snap-align: start;
+}
+
+/* ===========================
+   Mobile: NO rotator (lista normal)
+   =========================== */
+@media (max-width: 768px) {
+
+  /* Contenedor vuelve a fluir normal */
+  #featured-posts-rotator .listfeaturedtag{
+    position: static !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    padding: 0 !important;
+  }
+
+  /* Cards vuelven a layout normal */
+  #featured-posts-rotator .listfeaturedtag .card{
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    width: 100% !important;
+    opacity: 1 !important;
+    pointer-events: auto !important;
+    transform: none !important;
+  }
+
+  /* Evita “lavado/degradado” */
+  #featured-posts-rotator.is-expanded .listfeaturedtag .card{
+    opacity: 1 !important;
+  }
+}
+
+
+/* ===========================
+   Publicaciones: sombreado al pasar el mouse
+   Mismo estilo que las tarjetas de Cuentos y Portafolio.
+   Se suma a las transiciones del rotador (transform y opacity).
+   =========================== */
+#featured-posts-rotator .listfeaturedtag .card{
+  transition:
+    transform 0.5s ease,
+    opacity 0.5s ease,
+    box-shadow .22s ease;
+}
+
+#featured-posts-rotator .listfeaturedtag .card:hover{
+  box-shadow: 0 12px 28px rgba(0,0,0,.12);
+}

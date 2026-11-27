@@ -1,94 +1,498 @@
+/* ===========================
+   HOME: Cuentos y Portafolio sin carrusel 
+   =========================== */
+
+/* Contenedor general: ya no necesita botones flotantes */
 .carrusel-container {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 100%;
-    position: relative;
+  width: 100%;
+  position: relative;
 }
 
-.carrusel {
-    display: flex;
-    overflow: hidden;
-    width: 90%;
-    height: 20%; /* Ajusta para acomodar el contenido */
-    justify-content: space-between;
-    scroll-behavior: smooth;
+/* Oculta botones (en home no se usan) */
+.carrusel-container .prev-btn,
+.carrusel-container .next-btn {
+  display: none;
 }
 
-.carrusel .post:hover {
-   transform: none; /* Evita que el post crezca al hacer hover */
+/* ====== CUENTOS: grid ======
+   Tu HTML actual: <div class="carrusel"> <div class="post-card post"> ... */
+section.featured-posts .carrusel {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+  width: 100%;
+  overflow: visible;
+  height: auto;
+  justify-content: initial;
 }
 
-
-/* Establece el tamaño fijo para las imágenes en el carrusel */
-.carrusel img {
-    width: 50%; /* Mantén el ancho del contenedor */
-    height: auto;
-    margin: 0 5px;
-    transition: transform 0.3s ease;
-    cursor: pointer;
+/* Responsive */
+@media (max-width: 992px) {
+  section.featured-posts .carrusel {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+@media (max-width: 576px) {
+  section.featured-posts .carrusel {
+    grid-template-columns: 1fr;
+  }
 }
 
-/* Establece el mismo tamaño para todas las tarjetas de publicaciones */
+/* Card base */
 .post-card {
-    width: 350px; /* Ancho fijo para todas las tarjetas */
-    height: auto; /* Alto fijo para que coincida con el carrusel */
-    display: flex;
-    flex-direction: column;
-    background-color: #fff;
-    border: 1px solid #ddd;
-    padding: 10px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    margin: 0 5px;
+  width: 100%;
+  height: auto;
+  background: #fff;
+  border: 1px solid #e9e9e9;
+  padding: 14px;
+  box-shadow: 0 6px 18px rgba(0,0,0,.06);
+  border-radius: 10px;
+  transition: transform .22s ease, box-shadow .22s ease;
 }
 
-/* Asegura que las imágenes dentro de las publicaciones tengan el mismo tamaño */
+.post-card:hover{
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(0,0,0,.10);
+}
+
+/* Imagen responsiva (adiós 330px fijo) */
 .post-card img {
-    width: 330px;
-    height: auto; /* Ajusta la altura para que todas las imágenes sean consistentes */
-    object-fit: cover; /* Recorta la imagen para que encaje sin deformarse */
+  width: 100%;
+  height: 210px;        /* uniforme */
+  object-fit: cover;
+  border-radius: 10px;
+  margin: 0;
 }
 
-/* Establece el contenido de las publicaciones */
+/* Texto: evita <br> y evita scroll interno */
 .post-card .card-block {
-    padding: 10px;
-    flex-grow: 1;
-    /*display: inline; /*flex */
-    display: inline-block;
-    width: 350px;
-    height: auto;
-    flex-direction: column;
+  width: 100%;
+  padding: 12px 2px 0 2px;
+}
+
+/* Clamp de sinopsis para que no crezca raro */
+.post-card .card-text {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;       /* 3 líneas */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ====== PORTAFOLIO: lista mini-featured ======
+   El portafolio está dentro de <section class="recent-posts"> ... .carrusel */
+section.recent-posts .carrusel {
+  display: grid;
+  grid-template-columns: 1fr; /* lista vertical */
+  gap: 14px;
+  width: 100%;
+  overflow: visible;
+  height: auto;
+}
+
+/* Portafolio: card horizontal.
+   - Imagen: 1/3 del ancho, se muestra COMPLETA (sin recortes) en su proporción
+     natural. Si el texto es más alto, la imagen queda centrada sobre un fondo neutro.
+   - Texto: 2/3 del ancho, sin cortes ni saltos de línea forzados. */
+section.recent-posts .post-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);  /* imagen = 1/3 del ancho */
+  gap: 0;
+  align-items: stretch;
+  padding: 0;
+  overflow: hidden;            /* respeta el borde redondeado de la tarjeta */
+}
+
+/* Contenedor de la imagen: ocupa toda la altura y centra la imagen */
+section.recent-posts .post-card > a:first-child {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #f4f4f4;
+}
+
+/* Imagen completa, sin deformar ni recortar */
+section.recent-posts .post-card > a:first-child img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  border-radius: 0;
+  margin: 0;
+}
+
+/* Bloque de texto: columna ordenada, etiquetas al final */
+section.recent-posts .post-card .card-block {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 18px 22px;
+  min-width: 0;
+}
+
+/* Quita los <br> del HTML: el espaciado lo da el CSS y es igual en todas las tarjetas */
+section.recent-posts .post-card .card-block br {
+  display: none;
+}
+
+section.recent-posts .post-card .card-title {
+  margin: 0 0 8px;
+  line-height: 1.2;
+}
+
+/* Descripción completa: sin límite de líneas ni puntos suspensivos */
+section.recent-posts .post-card .card-text {
+  display: block;
+  -webkit-line-clamp: unset;
+  line-clamp: unset;
+  overflow: visible;
+  margin: 0 0 14px;
+  font-size: 0.95rem;
+  line-height: 1.5;
+  color: rgba(0, 0, 0, .7);
+  overflow-wrap: break-word;
+}
+
+section.recent-posts .post-card .metafooter,
+section.recent-posts .post-card .wrapfooter {
+  margin: 0;
+}
+/* Fecha y lectura en 12px aunque la tarjeta no esté dentro de .listrecent
+   (en portafolio.html no lo está) */
+section.recent-posts .post-card .wrapfooter {
+  font-size: 12px;
+}
+
+/* Encabezados de sección ("Proyectos", "Reconocimientos", "Experiencias"...):
+   en azul como en el home, también cuando no son enlaces */
+.section-title h2 span {
+  color: #5393fb;
+}
+
+/* Móvil: imagen arriba a todo lo ancho, completa */
+@media (max-width: 768px) {
+  section.recent-posts .post-card {
+    grid-template-columns: 1fr;
+  }
+  section.recent-posts .post-card .card-block {
+    padding: 14px 16px 16px;
+  }
+}
+
+/* Tags: limita y evita que se coma todo el layout */
+section.recent-posts .tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0 0;            /* mediumish agrega 3rem abajo: aquí no hace falta */
+}
+/* Botones de etiquetas del Portafolio: mismo diseño que el menú (.button-48 en
+   mediumish.css), en tono invertido.
+   Reposo: gris suave con texto gris oscuro. Hover/foco: entra el barrido diagonal del menú
+   en gris claro y el texto pasa a gris. */
+section.recent-posts ul.tags li {
+  margin: 0;
+}
+section.recent-posts ul.tags li button,
+section.recent-posts ul.tags li a {
+  appearance: none;
+  position: relative;
+  isolation: isolate;          /* el barrido queda detrás del texto */
+  display: inline-block;
+  overflow: hidden;
+  border: 0;
+  border-radius: 0;
+  margin: 0;
+  padding: .5em .7em;
+  background-color: #d2d2d2;
+  color: #505050;
+  font-family: Clarkson, Helvetica, sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1em;
+  letter-spacing: .02em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+  transition: color 300ms cubic-bezier(.694, 0, .335, 1), box-shadow .15s ease;
+}
+section.recent-posts ul.tags li button::before,
+section.recent-posts ul.tags li a::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -1;
+  background-color: #EBEBEB;
+  backface-visibility: hidden;
+  transform: translateZ(0);
+  clip-path: polygon(-1% 0, 0 0, -25% 100%, -1% 100%);
+  transition: clip-path .5s cubic-bezier(.165, .84, .44, 1);
+}
+/* .is-active: etiqueta seleccionada en la página de tags (queda en claro) */
+section.recent-posts ul.tags li button:hover,
+section.recent-posts ul.tags li button:focus-visible,
+section.recent-posts ul.tags li button:active,
+section.recent-posts ul.tags li button.is-active,
+section.recent-posts ul.tags li a.is-active,
+section.recent-posts ul.tags li a:hover,
+section.recent-posts ul.tags li a:focus-visible,
+section.recent-posts ul.tags li a:active {
+  background-color: #d2d2d2;
+  color: #6c6c6c;
+  text-decoration: none;
+}
+section.recent-posts ul.tags li button:hover::before,
+section.recent-posts ul.tags li button:focus-visible::before,
+section.recent-posts ul.tags li button:active::before,
+section.recent-posts ul.tags li button.is-active::before,
+section.recent-posts ul.tags li a.is-active::before,
+section.recent-posts ul.tags li a:hover::before,
+section.recent-posts ul.tags li a:focus-visible::before,
+section.recent-posts ul.tags li a:active::before {
+  clip-path: polygon(0 0, 101% 0, 101% 101%, 0 101%);
+}
+section.recent-posts ul.tags li button:focus-visible,
+section.recent-posts ul.tags li a:focus-visible {
+  outline: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, .18);
+}
+@media (prefers-reduced-motion: reduce) {
+  section.recent-posts ul.tags li button,
+  section.recent-posts ul.tags li a,
+  section.recent-posts ul.tags li button::before,
+  section.recent-posts ul.tags li a::before {
+    transition: none;
+  }
+}
+
+/* Botón TAGS junto al título "Inicio": mismo diseño que las etiquetas del
+   Portafolio. Conserva la animación de barrido de .button-48 (mediumish.css),
+   que ya entra en gris claro (#EBEBEB). */
+.mainheading .post-top-meta .col-md-2:has(> a > .button-48) {
+  text-align: right;
+}
+.mainheading .post-top-meta .button-48 {
+  background-color: #d2d2d2;
+  color: #505050;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: .02em;
+  padding: .6em 1em;
+  transition: color 300ms cubic-bezier(.694, 0, .335, 1), box-shadow .15s ease;
+}
+.mainheading .post-top-meta .button-48:hover,
+.mainheading .post-top-meta .button-48:focus-visible {
+  color: #6c6c6c;
+}
+
+/* ===========================
+   CUENTOS: Carrusel 
+   Afecta SOLO a #cuentos-carousel
+   =========================== */
+
+#cuentos-carousel .carrusel-container{
+  width: 100%;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+/* Carrusel con swipe + snap */
+#cuentos-carousel .carrusel{
+  display: flex;
+  gap: 16px;
+  width: 100%;
+  overflow-x: auto;          /* clave: scroll horizontal real */
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory; /* clave: “traqueo” */
+  scroll-behavior: smooth;
+  -webkit-overflow-scrolling: touch;
+  padding: 8px 6px 14px 6px;
+}
+
+/* Oculta scrollbar sin romper scroll */
+#cuentos-carousel .carrusel{
+  scrollbar-width: none;      /* Firefox */
+  -ms-overflow-style: none;   /* Edge viejo */
+}
+#cuentos-carousel .carrusel::-webkit-scrollbar{
+  width: 0;
+  height: 0;
+}
+
+/* Cada card “snappea” completo */
+#cuentos-carousel .post-card.post{
+  scroll-snap-align: start;
+  flex: 0 0 clamp(240px, 70vw, 320px);  /* fluido */
+  width: auto;                           /* elimina 350px fijo */
+  height: auto;
+  margin: 0;
+  border-radius: 14px;
+  border: 1px solid #e9e9e9;
+  box-shadow: 0 8px 22px rgba(0,0,0,.08);
+  transition: transform .22s ease, box-shadow .22s ease;
+  background: #fff;
+}
+
+/* Hover suave (solo donde existe hover) */
+@media (hover: hover) and (pointer: fine) {
+  #cuentos-carousel .post-card.post:hover{
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(0,0,0,.12);
+  }
+}
+
+/* Tarjeta en columna: título, imagen y texto arriba; fecha y lectura al fondo.
+   Todas las tarjetas de la fila tienen la misma altura (flex del carrusel). */
+#cuentos-carousel .post-card.post{
+  display: flex;
+  flex-direction: column;
+}
+#cuentos-carousel .post-card.post .card-block{
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 auto;
+  padding: 4px 4px 0;
+}
+
+/* Los <br> del HTML desalineaban título y texto: el espaciado lo da el CSS */
+#cuentos-carousel .post-card.post .card-block br{
+  display: none;
+}
+
+/* Reserva dos líneas para el título: así las imágenes quedan alineadas
+   aunque un título sea más largo que otro */
+#cuentos-carousel .post-card.post .card-title{
+  margin: 0 0 12px;
+  line-height: 1.2;
+  min-height: 2.4em;
+}
+
+/* Imagen centrada, completa y en un área de la misma altura en todas las tarjetas.
+   !important: el HTML trae max-width: 75% y height: auto en línea. */
+#cuentos-carousel .post-card.post .card-block > a{
+  display: block;
+  margin: 0 auto 14px;
+  width: 100%;
+}
+#cuentos-carousel .post-card.post img{
+  display: block;
+  width: 100%;
+  max-width: 100% !important;
+  height: 190px !important;
+  margin: 0 auto;
+  object-fit: contain;
+  object-position: center;
+  border-radius: 12px;
+  transform: none !important;
+}
+
+/* Texto: evita scroll interno y clamp */
+#cuentos-carousel .post-card.post .card-text{
+  overflow: hidden !important;
+  max-height: none !important;
+  display: -webkit-box;
+  -webkit-line-clamp: 5;       /* 5 líneas */
+  line-clamp: 5;
+  -webkit-box-orient: vertical;
+  margin: 0 0 14px;
+  line-height: 1.45;
+}
+
+/* Fecha y tiempo de lectura: siempre en la parte baja de la tarjeta */
+#cuentos-carousel .post-card.post .metafooter{
+  margin-top: auto;
+  padding-top: 10px;
+}
+#cuentos-carousel .post-card.post .wrapfooter{
+  margin: 0;
+}
+
+/* Botones: visibles solo en desktop */
+#cuentos-carousel .prev-btn,
+#cuentos-carousel .next-btn{
+  display: none;
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  border: 0;
+  width: 40px;
+  height: 40px;
+  border-radius: 999px;
+  background: rgba(0,0,0,.55);
+  color: #fff;
+  cursor: pointer;
+  z-index: 5;
+}
+
+#cuentos-carousel .prev-btn{ left: -6px; }
+#cuentos-carousel .next-btn{ right: -6px; }
+
+@media (min-width: 992px){
+  #cuentos-carousel .prev-btn,
+  #cuentos-carousel .next-btn{
+    display: inline-flex;
+    align-items: center;
     justify-content: center;
-    /*justify-content: space-between;*/
+  }
 }
 
-/* Zoom solo en las imágenes del carrusel (no en los posts) *
-.carrusel img:hover {
-    transform: scale(1.8);
-}
-/* Zoom solo en las imágenes que están directamente en el carrusel */
-.carrusel > img:hover {
-    transform: scale(1.8);
+/* ===========================
+   CUENTOS – Ajuste fino de botones en escritorio
+   =========================== */
+
+@media (min-width: 992px) {
+
+  /* 1) Aire lateral para que las cards no peguen al borde */
+  #cuentos-carousel .carrusel {
+    padding-left: 48px;
+    padding-right: 48px;
+  }
+
+  /* 2) Botones un poco hacia afuera y ligeramente arriba */
+  #cuentos-carousel .prev-btn,
+  #cuentos-carousel .next-btn {
+    top: 46%;                /* un poco arriba del centro */
+    width: 42px;
+    height: 42px;
+    opacity: 0.85;
+  }
+
+  #cuentos-carousel .prev-btn {
+    left: 8px;               /* separado del borde */
+  }
+
+  #cuentos-carousel .next-btn {
+    right: 8px;
+  }
+
+  /* 3) Hover más fino (desktop) */
+  #cuentos-carousel .prev-btn:hover,
+  #cuentos-carousel .next-btn:hover {
+    opacity: 1;
+    transform: translateY(-50%) scale(1.05);
+  }
 }
 
-
-/* Botones de navegación del carrusel */
-.prev-btn, .next-btn {
-    background-color: rgba(0, 0, 0, 0.5);
-    color: white;
-    border: none;
-    font-size: 24px;
-    padding: 10px;
-    cursor: pointer;
-    position: absolute;
-    top: 50%;
-    transform: translateY(-50%);
+/* ===========================
+   Sombreado al pasar el mouse en tarjetas de listas
+   (Reconocimientos y Experiencias en portafolio.html).
+   Mismo estilo que Publicaciones, Cuentos y Portafolio.
+   En el home, el rotador de Publicaciones tiene su propia regla en nav-var.css.
+   =========================== */
+section.featured-posts .listfeaturedtag .card,
+section.recent-posts .listrelated .card {
+  transition: box-shadow .22s ease, transform .22s ease;
 }
-
-.prev-btn {
-    left: 0;
-}
-
-.next-btn {
-    right: 0;
+@media (hover: hover) and (pointer: fine) {
+  section.featured-posts .listfeaturedtag .card:hover,
+  section.recent-posts .listrelated .card:hover {
+    box-shadow: 0 12px 28px rgba(0,0,0,.12);
+  }
 }

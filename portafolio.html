@@ -52,7 +52,7 @@
 
 				<!-- Begin Featured
 				================================================== -->
-				<section class="featured-posts">
+				<section class="recent-posts">
 
 					<div class="section-title">
 						<h2><span>Proyectos</span></h2>
@@ -296,12 +296,12 @@
 												<!-- Begin Tags -->
 												<div class="after-post-tags">
 													<ul class="tags">
-														<li><a href="#">Svelte</a></li>
+														<li><button onclick="redirigir('Svelte')">Svelte</button></li>
 														<!--li><a href="#">css</a></li-->
-														<li><a href="#">TS</a></li>
-														<li><a href="#">MySQL</a></li>
-														<li><a href="#">Matlab</a></li>
-														<li><a href="#">C#</a></li>
+														<li><button onclick="redirigir('TS')">TS</button></li>
+														<li><button onclick="redirigir('MySQL')">MySQL</button></li>
+														<li><button onclick="redirigir('Matlab')">Matlab</button></li>
+														<li><button onclick="redirigir('C#')">C#</button></li>
 														<!--li><a href="#">GitHub</a></li-->
 													</ul>
 												</div>
@@ -650,6 +650,12 @@
 		<script src="assets/js/menu.js"></script>
 		<script src="assets/js/footer.js"></script>
 		<script src="assets/js/carrusel.js"></script>
+		<script>
+			// Lleva a la página de proyectos por herramienta (botones de etiquetas)
+			function redirigir(tema) {
+				window.location.href = 'content/tags/index.html?tema=' + encodeURIComponent(tema);
+			}
+		</script>
 
 	</body>
 
